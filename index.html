@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RSquared Talent | Find Your BIGO Lane</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #111827;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --accent: #22c55e;
+        --accent-hover: #16a34a;
+        --border: #374151;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        background: radial-gradient(circle at top, #1f2937 0%, #0f172a 55%);
+        color: var(--text);
+      }
+
+      main {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 48px 20px 64px;
+      }
+
+      .card {
+        background: color-mix(in srgb, var(--card) 92%, black);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 15px 40px rgb(0 0 0 / 25%);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.6rem, 2.7vw, 2.3rem);
+        line-height: 1.2;
+      }
+
+      .subhead {
+        margin-top: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+        font-size: 1.02rem;
+      }
+
+      .positioning {
+        margin-top: 18px;
+        padding: 14px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: rgb(255 255 255 / 2%);
+      }
+
+      .positioning p {
+        margin: 0;
+        color: #d1d5db;
+      }
+
+      .lanes {
+        margin-top: 26px;
+      }
+
+      .lane-buttons {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      }
+
+      .lane-button {
+        border: 1px solid var(--border);
+        background: #0b1220;
+        color: var(--text);
+        border-radius: 12px;
+        padding: 12px 14px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: transform 0.15s ease, border-color 0.15s ease;
+      }
+
+      .lane-button:hover,
+      .lane-button:focus-visible {
+        transform: translateY(-1px);
+        border-color: var(--accent);
+        outline: none;
+      }
+
+      .lane-button.active {
+        border-color: var(--accent);
+        background: rgb(34 197 94 / 10%);
+      }
+
+      form {
+        margin-top: 22px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 12px;
+      }
+
+      @media (min-width: 700px) {
+        .grid.two {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      label {
+        display: grid;
+        gap: 6px;
+        font-size: 0.94rem;
+        color: #d1d5db;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #060c18;
+        color: var(--text);
+        padding: 10px 12px;
+        font: inherit;
+      }
+
+      textarea {
+        min-height: 92px;
+        resize: vertical;
+      }
+
+      .lane-description {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .actions {
+        margin-top: 6px;
+      }
+
+      .submit {
+        border: 0;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #052e16;
+        font-weight: 700;
+        padding: 11px 16px;
+        cursor: pointer;
+      }
+
+      .submit:hover {
+        background: var(--accent-hover);
+      }
+
+      .goal {
+        margin-top: 22px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="card">
+        <h1>Start earning on BIGO with RSquared Talent</h1>
+        <p class="subhead">
+          We help you find the lane that fits you best — whether you're just curious, ready to become a
+          host, or know people who should join.
+        </p>
+
+        <div class="positioning">
+          <p>
+            RSquared Talent helps people find the right way to start and grow on BIGO. Whether you're just
+            curious, ready to host, or good at connecting people, we help you figure out your lane and get
+            moving.
+          </p>
+        </div>
+
+        <div class="lanes">
+          <div class="lane-buttons" role="tablist" aria-label="Choose your BIGO lane">
+            <button type="button" class="lane-button active" data-lane="curious">I'm just curious</button>
+            <button type="button" class="lane-button" data-lane="host">I want to become a host</button>
+            <button type="button" class="lane-button" data-lane="connector">I know people who should join</button>
+          </div>
+
+          <form id="intake-form" action="#" method="post">
+            <input type="hidden" name="lane" id="selected-lane" value="curious" />
+            <p class="lane-description" id="lane-description">
+              Curious lane: share a little about yourself and how you'd like to start.
+            </p>
+
+            <div class="grid two" id="shared-fields">
+              <label>
+                Name
+                <input name="name" autocomplete="name" required />
+              </label>
+              <label>
+                Instagram
+                <input name="instagram" autocomplete="off" required />
+              </label>
+              <label>
+                BIGO ID (if you have one)
+                <input name="bigo_id" autocomplete="off" />
+              </label>
+              <label>
+                Best way to contact you
+                <input name="best_contact" placeholder="DM, WhatsApp, text, email" required />
+              </label>
+            </div>
+
+            <div class="grid" data-section="curious">
+              <label>
+                Have you ever gone live before?
+                <select name="curious_live_before" required>
+                  <option value="" selected disabled>Select one</option>
+                  <option>Yes</option>
+                  <option>No</option>
+                </select>
+              </label>
+              <label>
+                What interests you most right now?
+                <select name="curious_interest" required>
+                  <option value="" selected disabled>Select one</option>
+                  <option>Side money</option>
+                  <option>Attention / community</option>
+                  <option>Trying something new</option>
+                  <option>Learning the platform</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid" data-section="host" hidden>
+              <label>
+                Have you hosted before?
+                <select name="hosted_before">
+                  <option value="" selected disabled>Select one</option>
+                  <option>Yes</option>
+                  <option>No</option>
+                </select>
+              </label>
+              <label>
+                How often can you go live?
+                <input name="live_frequency" placeholder="Example: 4 nights/week" />
+              </label>
+              <label>
+                Are you looking for casual income or serious growth?
+                <select name="income_goal">
+                  <option value="" selected disabled>Select one</option>
+                  <option>Casual income</option>
+                  <option>Serious growth</option>
+                </select>
+              </label>
+              <label>
+                Why do you think you'd be a good host?
+                <textarea name="host_reason"></textarea>
+              </label>
+            </div>
+
+            <div class="grid" data-section="connector" hidden>
+              <label>
+                Do you already know people who may be interested?
+                <select name="knows_people">
+                  <option value="" selected disabled>Select one</option>
+                  <option>Yes</option>
+                  <option>No</option>
+                </select>
+              </label>
+              <label>
+                How many people do you have in mind?
+                <input name="people_count" placeholder="Example: 3-5" />
+              </label>
+              <label>
+                Are they creators, social people, or streamers already?
+                <textarea name="people_type"></textarea>
+              </label>
+            </div>
+
+            <div class="actions">
+              <button class="submit" type="submit">Submit RSquared intake</button>
+            </div>
+          </form>
+        </div>
+
+        <p class="goal">Goal this week: first 10–20 real leads through one organized door.</p>
+      </section>
+    </main>
+
+    <script>
+      const laneContent = {
+        curious: 'Curious lane: share a little about yourself and how you\'d like to start.',
+        host: 'Host lane: tell us your experience and growth goals so we can map your next steps.',
+        connector:
+          'Connector lane: tell us who you can introduce and we\'ll help you move them through the right path.',
+      };
+
+      const laneButtons = [...document.querySelectorAll('.lane-button')];
+      const laneDescription = document.getElementById('lane-description');
+      const selectedLane = document.getElementById('selected-lane');
+      const sections = [...document.querySelectorAll('[data-section]')];
+
+      const setLane = (lane) => {
+        selectedLane.value = lane;
+        laneDescription.textContent = laneContent[lane];
+
+        laneButtons.forEach((button) => {
+          button.classList.toggle('active', button.dataset.lane === lane);
+        });
+
+        sections.forEach((section) => {
+          section.hidden = section.dataset.section !== lane;
+          section
+            .querySelectorAll('input, select, textarea')
+            .forEach((field) => (field.required = section.dataset.section === lane));
+        });
+      };
+
+      laneButtons.forEach((button) => {
+        button.addEventListener('click', () => setLane(button.dataset.lane));
+      });
+    </script>
+  </body>
+</html>
