@@ -1,0 +1,9 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 320'>
+  <rect width='320' height='320' rx='34' fill='#f7f8ff'/>
+  <g fill='none' stroke='#1d2443' stroke-width='8'>
+    <path d='M75 96h170l42 67-43 66H76l-43-66z'/>
+    <path d='M90 83h142l30 45'/>
+  </g>
+  <text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' fill='#1d2443' font-family='Arial, sans-serif' font-size='28'>RSquared Logo</text>
+  <text x='50%' y='66%' dominant-baseline='middle' text-anchor='middle' fill='#445082' font-family='Arial, sans-serif' font-size='16'>replace: images/logo.png</text>
+</svg>

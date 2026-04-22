@@ -70,6 +70,30 @@
         letter-spacing: 0.02em;
       }
 
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 8px;
+      }
+
+      .logo-mark {
+        width: 72px;
+        height: 72px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: rgb(255 255 255 / 4%);
+        padding: 8px;
+        display: grid;
+        place-items: center;
+      }
+
+      .logo-mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
       h1 {
         margin: 14px 0 12px;
         font-size: clamp(1.95rem, 4.4vw, 3.25rem);
@@ -322,7 +346,12 @@
     <header class="hero">
       <div class="container hero-wrap">
         <div>
-          <span class="badge">RSquared Talent • BIGO Entry Offer</span>
+          <div class="brand-row">
+            <div class="logo-mark">
+              <img src="images/logo-placeholder.svg" alt="RSquared logo placeholder" />
+            </div>
+            <span class="badge">RSquared Talent • BIGO Entry Offer</span>
+          </div>
           <h1>Start earning on BIGO with RSquared Talent</h1>
           <p class="subhead">
             We help you find the lane that fits you best — whether you're just curious, ready to become a
@@ -392,7 +421,11 @@
 
       <section class="section" id="intake">
         <h2>Complete your intake</h2>
-        <p class="lead">Fill out one short form so we can place you in the best lane and follow up quickly.</p>
+        <p class="lead">
+          Fill out what you can — no stress. Name + Instagram (or TikTok) are the only required fields. Primary
+          contact happens on Instagram: please follow <strong>@cody80live</strong> and look for a DM by the end of
+          tomorrow (April 23, 2026).
+        </p>
 
         <div class="form-wrap">
           <div class="lane-tabs" role="tablist" aria-label="Choose your BIGO lane">
@@ -413,32 +446,45 @@
                 <input name="name" autocomplete="name" required />
               </label>
               <label>
-                Instagram
-                <input name="instagram" required />
+                Instagram or TikTok
+                <input name="instagram_tiktok" required />
               </label>
               <label>
                 BIGO ID (if you have one)
                 <input name="bigo_id" />
               </label>
               <label>
-                Best way to contact you
-                <input name="best_contact" placeholder="DM, WhatsApp, text, email" required />
+                Phone number (optional)
+                <input name="phone_number" type="tel" placeholder="+1 (___) ___-____" />
+              </label>
+              <label>
+                Contact method (optional)
+                <select name="contact_method">
+                  <option value="" selected>Choose one (optional)</option>
+                  <option>Instagram DM</option>
+                  <option>WhatsApp</option>
+                  <option>Phone call/text</option>
+                </select>
+              </label>
+              <label>
+                Extra contact details (optional)
+                <input name="best_contact" placeholder="Email, WhatsApp username, or notes" />
               </label>
             </div>
 
             <div class="grid" data-section="curious">
               <label>
                 Have you ever gone live before?
-                <select name="curious_live_before" required>
-                  <option value="" selected disabled>Select one</option>
+                <select name="curious_live_before">
+                  <option value="" selected>Select one (optional)</option>
                   <option>Yes</option>
                   <option>No</option>
                 </select>
               </label>
               <label>
                 What interests you most?
-                <select name="curious_interest" required>
-                  <option value="" selected disabled>Select one</option>
+                <select name="curious_interest">
+                  <option value="" selected>Select one (optional)</option>
                   <option>Side money</option>
                   <option>Attention/community</option>
                   <option>Trying something new</option>
@@ -451,7 +497,7 @@
               <label>
                 Have you hosted before?
                 <select name="hosted_before">
-                  <option value="" selected disabled>Select one</option>
+                  <option value="" selected>Select one (optional)</option>
                   <option>Yes</option>
                   <option>No</option>
                 </select>
@@ -463,7 +509,7 @@
               <label>
                 Are you looking for casual income or serious growth?
                 <select name="income_goal">
-                  <option value="" selected disabled>Select one</option>
+                  <option value="" selected>Select one (optional)</option>
                   <option>Casual income</option>
                   <option>Serious growth</option>
                 </select>
@@ -478,7 +524,7 @@
               <label>
                 Do you already know people who may be interested?
                 <select name="knows_people">
-                  <option value="" selected disabled>Select one</option>
+                  <option value="" selected>Select one (optional)</option>
                   <option>Yes</option>
                   <option>No</option>
                 </select>
@@ -529,11 +575,7 @@
         });
 
         sections.forEach((section) => {
-          const isCurrentLane = section.dataset.section === lane;
-          section.hidden = !isCurrentLane;
-          section
-            .querySelectorAll('input, select, textarea')
-            .forEach((field) => (field.required = isCurrentLane));
+          section.hidden = section.dataset.section !== lane;
         });
       };
 
