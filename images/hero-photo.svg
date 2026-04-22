@@ -1,0 +1,15 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000'>
+  <defs>
+    <linearGradient id='g' x1='0' x2='1' y1='0' y2='1'>
+      <stop offset='0%' stop-color='#3a4d8a'/>
+      <stop offset='100%' stop-color='#1b2547'/>
+    </linearGradient>
+  </defs>
+  <rect width='800' height='1000' fill='url(#g)'/>
+  <g fill='none' stroke='#f8b03d' stroke-opacity='.55'>
+    <circle cx='640' cy='180' r='160'/>
+    <circle cx='190' cy='730' r='190'/>
+  </g>
+  <text x='50%' y='48%' dominant-baseline='middle' text-anchor='middle' fill='#f2f5ff' font-family='Arial, sans-serif' font-size='44'>Replace with your photo</text>
+  <text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='#ced8ff' font-family='Arial, sans-serif' font-size='28'>images/hero-photo.jpg</text>
+</svg>
