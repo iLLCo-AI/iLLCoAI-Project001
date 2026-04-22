@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RSquared Talent | Find Your BIGO Lane</title>
+    <style>
+      :root {
+        --ink-900: #0c1020;
+        --ink-800: #121b35;
+        --ink-700: #1e2a4a;
+        --text-main: #f6f7ff;
+        --text-soft: #cbd3f5;
+        --accent: #f9a826;
+        --accent-2: #ff5f8f;
+        --line: #2d3964;
+        --card: rgb(15 24 47 / 80%);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Inter', 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        color: var(--text-main);
+        background:
+          radial-gradient(circle at 10% 10%, rgb(255 95 143 / 18%), transparent 35%),
+          radial-gradient(circle at 95% 0%, rgb(249 168 38 / 18%), transparent 30%),
+          linear-gradient(155deg, #090d1b 0%, #121b35 45%, #0c1020 100%);
+        min-height: 100vh;
+      }
+
+      .container {
+        width: min(1100px, 92vw);
+        margin: 0 auto;
+      }
+
+      .hero {
+        padding: 56px 0 30px;
+      }
+
+      .hero-wrap {
+        display: grid;
+        gap: 26px;
+        align-items: center;
+      }
+
+      @media (min-width: 900px) {
+        .hero-wrap {
+          grid-template-columns: 1.05fr 0.95fr;
+        }
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgb(255 255 255 / 3%);
+        color: #ffe8bf;
+        font-size: 0.84rem;
+        letter-spacing: 0.02em;
+      }
+
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 8px;
+      }
+
+      .logo-mark {
+        width: 72px;
+        height: 72px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: rgb(255 255 255 / 4%);
+        padding: 8px;
+        display: grid;
+        place-items: center;
+      }
+
+      .logo-mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      h1 {
+        margin: 14px 0 12px;
+        font-size: clamp(1.95rem, 4.4vw, 3.25rem);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+
+      .subhead {
+        margin: 0;
+        color: var(--text-soft);
+        font-size: 1.05rem;
+        line-height: 1.6;
+        max-width: 58ch;
+      }
+
+      .hero-cta {
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .btn {
+        border: 0;
+        border-radius: 12px;
+        padding: 12px 18px;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .btn.primary {
+        background: linear-gradient(135deg, var(--accent), #ffd060);
+        color: #241200;
+      }
+
+      .btn.secondary {
+        background: transparent;
+        border: 1px solid var(--line);
+        color: var(--text-main);
+      }
+
+      .hero-photo {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 12px;
+        background: rgb(255 255 255 / 3%);
+        box-shadow: 0 15px 50px rgb(0 0 0 / 30%);
+      }
+
+      .hero-photo img {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border-radius: 12px;
+        display: block;
+        background: linear-gradient(130deg, #343f64, #1a223f);
+      }
+
+      .photo-note {
+        margin: 9px 2px 0;
+        color: #b7c3ee;
+        font-size: 0.82rem;
+      }
+
+      .section {
+        padding: 34px 0;
+      }
+
+      .section h2 {
+        margin: 0 0 8px;
+        font-size: clamp(1.45rem, 3vw, 2rem);
+      }
+
+      .section p.lead {
+        margin: 0;
+        color: var(--text-soft);
+        max-width: 70ch;
+      }
+
+      .lane-grid {
+        margin-top: 18px;
+        display: grid;
+        gap: 16px;
+      }
+
+      @media (min-width: 860px) {
+        .lane-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .lane-card {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--card);
+        backdrop-filter: blur(8px);
+      }
+
+      .lane-card img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        background: linear-gradient(120deg, #2c3d6b, #192448);
+      }
+
+      .lane-content {
+        padding: 14px;
+      }
+
+      .lane-card h3 {
+        margin: 0;
+        font-size: 1.1rem;
+      }
+
+      .lane-card p {
+        margin: 8px 0 0;
+        color: var(--text-soft);
+        font-size: 0.95rem;
+        line-height: 1.45;
+      }
+
+      .lane-card .btn {
+        margin-top: 14px;
+        width: 100%;
+        background: rgb(255 255 255 / 6%);
+        border: 1px solid var(--line);
+        color: var(--text-main);
+      }
+
+      .form-wrap {
+        margin-top: 16px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: linear-gradient(175deg, rgb(255 255 255 / 4%), rgb(255 255 255 / 2%));
+        padding: 20px;
+      }
+
+      @media (min-width: 800px) {
+        .form-wrap {
+          padding: 26px;
+        }
+      }
+
+      .lane-tabs {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      }
+
+      .lane-tab {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #0f1730;
+        color: var(--text-main);
+        padding: 11px 12px;
+        text-align: center;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .lane-tab.active {
+        background: linear-gradient(150deg, rgb(249 168 38 / 21%), rgb(255 95 143 / 22%));
+        border-color: #f5a1b8;
+      }
+
+      .lane-description {
+        margin: 12px 0 4px;
+        color: #ffe4ed;
+        font-size: 0.92rem;
+      }
+
+      form {
+        margin-top: 14px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 12px;
+      }
+
+      @media (min-width: 760px) {
+        .grid.two {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      label {
+        display: grid;
+        gap: 6px;
+        color: #edf2ff;
+        font-size: 0.92rem;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid #354674;
+        border-radius: 10px;
+        background: #0a1126;
+        color: #f7f9ff;
+        padding: 10px 12px;
+        font: inherit;
+      }
+
+      textarea {
+        min-height: 92px;
+        resize: vertical;
+      }
+
+      .submit {
+        margin-top: 4px;
+        border: 0;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--accent), #ffd060);
+        color: #2f1500;
+        padding: 12px 16px;
+        font-size: 0.98rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .goal {
+        margin-top: 12px;
+        color: #c8d3f5;
+        font-size: 0.9rem;
+      }
+
+      footer {
+        border-top: 1px solid rgb(255 255 255 / 8%);
+        margin-top: 34px;
+      }
+
+      .footer-wrap {
+        padding: 18px 0 28px;
+        color: #9fb0e8;
+        font-size: 0.86rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container hero-wrap">
+        <div>
+          <div class="brand-row">
+            <div class="logo-mark">
+              <img src="images/logo-placeholder.svg" alt="RSquared logo placeholder" />
+            </div>
+            <span class="badge">RSquared Talent • BIGO Entry Offer</span>
+          </div>
+          <h1>Start earning on BIGO with RSquared Talent</h1>
+          <p class="subhead">
+            We help you find the lane that fits you best — whether you're just curious, ready to become a
+            host, or know people who should join. One simple path, one focused next step.
+          </p>
+          <div class="hero-cta">
+            <a href="#intake" class="btn primary">Find my lane</a>
+            <a href="#lanes" class="btn secondary">See the 3 paths</a>
+          </div>
+        </div>
+
+        <aside class="hero-photo">
+          <img src="images/hero-photo.svg" alt="RSquared main feature photo placeholder" />
+          <p class="photo-note">
+            Replace with your own feature image: <code>images/hero-photo.svg</code>
+          </p>
+        </aside>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="section" id="lanes">
+        <h2>Choose your best BIGO lane with RSquared</h2>
+        <p class="lead">
+          RSquared Talent helps people find the right way to start and grow on BIGO. Pick the lane that sounds
+          most like you, then complete the intake below.
+        </p>
+
+        <div class="lane-grid">
+          <article class="lane-card">
+            <img src="images/lane-curious.svg" alt="Curious lane photo placeholder" />
+            <div class="lane-content">
+              <h3>I'm just curious</h3>
+              <p>
+                Perfect if you're exploring options and want to understand how BIGO can fit your schedule,
+                personality, and goals.
+              </p>
+              <button class="btn" type="button" data-lane-jump="curious">Choose Curious Lane</button>
+            </div>
+          </article>
+
+          <article class="lane-card">
+            <img src="images/lane-host.svg" alt="Host lane photo placeholder" />
+            <div class="lane-content">
+              <h3>I want to become a host</h3>
+              <p>
+                Built for people ready to go live consistently, build an audience, and grow from casual earnings
+                to serious momentum.
+              </p>
+              <button class="btn" type="button" data-lane-jump="host">Choose Host Lane</button>
+            </div>
+          </article>
+
+          <article class="lane-card">
+            <img src="images/lane-connector.svg" alt="Connector lane photo placeholder" />
+            <div class="lane-content">
+              <h3>I know people who should join</h3>
+              <p>
+                Best if you're social and connected. Help introduce the right people and we’ll support you with a
+                clear process.
+              </p>
+              <button class="btn" type="button" data-lane-jump="connector">Choose Connector Lane</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="intake">
+        <h2>Complete your intake</h2>
+        <p class="lead">
+          Fill out what you can — no stress. Name + Instagram (or TikTok) are the only required fields. Primary
+          contact happens on Instagram: please follow <strong>@cody80live</strong> and look for a DM by the end of
+          tomorrow (April 23, 2026).
+        </p>
+
+        <div class="form-wrap">
+          <div class="lane-tabs" role="tablist" aria-label="Choose your BIGO lane">
+            <button type="button" class="lane-tab active" data-lane="curious">I'm just curious</button>
+            <button type="button" class="lane-tab" data-lane="host">I want to become a host</button>
+            <button type="button" class="lane-tab" data-lane="connector">I know people who should join</button>
+          </div>
+
+          <form action="#" method="post" id="intake-form">
+            <input type="hidden" name="lane" id="selected-lane" value="curious" />
+            <p class="lane-description" id="lane-description">
+              Curious lane: share a little about yourself and how you'd like to start.
+            </p>
+
+            <div class="grid two">
+              <label>
+                Name
+                <input name="name" autocomplete="name" required />
+              </label>
+              <label>
+                Instagram or TikTok
+                <input name="instagram_tiktok" required />
+              </label>
+              <label>
+                BIGO ID (if you have one)
+                <input name="bigo_id" />
+              </label>
+              <label>
+                Phone number (optional)
+                <input name="phone_number" type="tel" placeholder="+1 (___) ___-____" />
+              </label>
+              <label>
+                Contact method (optional)
+                <select name="contact_method">
+                  <option value="" selected>Choose one (optional)</option>
+                  <option>Instagram DM</option>
+                  <option>WhatsApp</option>
+                  <option>Phone call/text</option>
+                </select>
+              </label>
+              <label>
+                Extra contact details (optional)
+                <input name="best_contact" placeholder="Email, WhatsApp username, or notes" />
+              </label>
+            </div>
+
+            <div class="grid" data-section="curious">
+              <label>
+                Have you ever gone live before?
+                <select name="curious_live_before">
+                  <option value="" selected>Select one (optional)</option>
+                  <option>Yes</option>
+                  <option>No</option>
+                </select>
+              </label>
+              <label>
+                What interests you most?
+                <select name="curious_interest">
+                  <option value="" selected>Select one (optional)</option>
+                  <option>Side money</option>
+                  <option>Attention/community</option>
+                  <option>Trying something new</option>
+                  <option>Learning the platform</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid" data-section="host" hidden>
+              <label>
+                Have you hosted before?
+                <select name="hosted_before">
+                  <option value="" selected>Select one (optional)</option>
+                  <option>Yes</option>
+                  <option>No</option>
+                </select>
+              </label>
+              <label>
+                How often can you go live?
+                <input name="live_frequency" placeholder="Example: 4 nights/week" />
+              </label>
+              <label>
+                Are you looking for casual income or serious growth?
+                <select name="income_goal">
+                  <option value="" selected>Select one (optional)</option>
+                  <option>Casual income</option>
+                  <option>Serious growth</option>
+                </select>
+              </label>
+              <label>
+                Why do you think you'd be a good host?
+                <textarea name="host_reason"></textarea>
+              </label>
+            </div>
+
+            <div class="grid" data-section="connector" hidden>
+              <label>
+                Do you already know people who may be interested?
+                <select name="knows_people">
+                  <option value="" selected>Select one (optional)</option>
+                  <option>Yes</option>
+                  <option>No</option>
+                </select>
+              </label>
+              <label>
+                How many people?
+                <input name="people_count" placeholder="Example: 3-5" />
+              </label>
+              <label>
+                Are they creators, social people, or streamers already?
+                <textarea name="people_type"></textarea>
+              </label>
+            </div>
+
+            <button class="submit" type="submit">Submit RSquared intake</button>
+            <p class="goal">Goal this week: first 10–20 real leads through one organized door.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-wrap">
+        RSquared Talent helps people start and grow on BIGO through the right lane: curious, host, or connector.
+      </div>
+    </footer>
+
+    <script>
+      const laneContent = {
+        curious: 'Curious lane: share a little about yourself and how you\'d like to start.',
+        host: 'Host lane: tell us your experience and growth goals so we can map your next steps.',
+        connector:
+          'Connector lane: tell us who you can introduce and we\'ll help you move them through the right path.',
+      };
+
+      const laneTabs = [...document.querySelectorAll('.lane-tab')];
+      const laneJumpButtons = [...document.querySelectorAll('[data-lane-jump]')];
+      const laneDescription = document.getElementById('lane-description');
+      const selectedLane = document.getElementById('selected-lane');
+      const sections = [...document.querySelectorAll('[data-section]')];
+
+      const setLane = (lane) => {
+        selectedLane.value = lane;
+        laneDescription.textContent = laneContent[lane];
+
+        laneTabs.forEach((tab) => {
+          tab.classList.toggle('active', tab.dataset.lane === lane);
+        });
+
+        sections.forEach((section) => {
+          section.hidden = section.dataset.section !== lane;
+        });
+      };
+
+      laneTabs.forEach((tab) => {
+        tab.addEventListener('click', () => setLane(tab.dataset.lane));
+      });
+
+      laneJumpButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          setLane(button.dataset.laneJump);
+          document.getElementById('intake').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'>
+  <rect width='800' height='600' fill='#2b3c70'/>
+  <text x='50%' y='45%' dominant-baseline='middle' text-anchor='middle' fill='#f2f5ff' font-family='Arial, sans-serif' font-size='42'>Curious Lane Photo</text>
+  <text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' fill='#c8d3ff' font-family='Arial, sans-serif' font-size='26'>Replace image when ready</text>
+</svg>
